@@ -275,7 +275,7 @@
   /* ------------------------------------------------------------ navigation */
   const steps = slides.map((s) => [...s.querySelectorAll('.step')]);
   let idx = -1, step = 0;
-  const counter = document.getElementById('counter'), bar = document.getElementById('bar'), section = document.getElementById('section');
+  const counter = document.getElementById('counter'), bar = document.getElementById('bar');
   const pad = (x) => String(x).padStart(2, '0');
 
   function stateFor(i, st) {
@@ -312,7 +312,6 @@
     if (field) field.set(stateFor(i, st));
     counter.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
     bar.style.width = ((i + 1) / slides.length) * 100 + '%';
-    section.textContent = slides[i].dataset.section || '';
     if (changed) history.replaceState(null, '', '#' + (i + 1));
   }
 

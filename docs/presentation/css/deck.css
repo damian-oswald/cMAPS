@@ -68,7 +68,6 @@ ol { padding: 0; list-style: none; }
 .brand__mark { width: 40px; height: 40px; display: block; }
 .brand__word { font-weight: 700; font-size: 30px; letter-spacing: -0.04em; line-height: 1; }
 .stage.on-title .brand { opacity: 0; }
-.chrome__section { color: var(--fg-muted); font-size: 16px; }
 #counter { font-size: 16px; color: var(--fg-muted); }
 .progress { flex: 1; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 12%, transparent); overflow: hidden; }
 .progress i { display: block; height: 100%; width: 0; background: var(--em); transition: width .8s var(--ease), background .8s; }
