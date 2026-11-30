@@ -166,7 +166,7 @@ ol { padding: 0; list-style: none; }
 .slide--vp .pillars { width: 960px; gap: 16px; }
 .slide--vp .pillar { padding: 28px 28px; min-height: 190px; }
 .slide--vp .pillar h3 { font-size: 36px; }
-.slide--vp .pillar p { font-size: 21px; }
+.slide--vp .pillar p { font-size: 21px; line-height: 1.3; min-height: 3.9em; }
 
 /* Slide 4 panels: all the same — blue with white text */
 .slide--vp .pillar { background: var(--accent); color: #fff; }
