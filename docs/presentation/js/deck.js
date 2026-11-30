@@ -28,6 +28,7 @@
     globe:   [['Graph', 'Globe network'], 'Population health'],
     brain:   [['Brain', 'Neural network brain'], 'Knowledge'],
     scatter: ['scatter', 'Scattered data'],
+    linked:  ['linked', 'Connected data'],
     ecg:     ['ecg', 'Heartbeat'],
   };
   const TITLE_CYCLE = ['graph', 'heart', 'lobes', 'dna', 'eye', 'virus', 'lungs', 'neuron', 'patient', 'kidney', 'ribs', 'syringe', 'globe'];
@@ -87,10 +88,57 @@
     return { pts, col, size, edges: Uint16Array.from(edges), sway: 0.12, sweep, wob: 0.15 };
   }
 
+  // The same scattered islands, now linked into one knowledge graph: positions and colours are
+  // unchanged, only new links between the island hubs are added (MST + 2 nearest neighbours).
+  function linked(n, seed) {
+    const S = scatter(n, seed), C = 200, P = S.pts;
+    // pull the islands together into a few communities (k-means on the island hubs);
+    // every island moves as a whole, so its own shape and colours stay the same
+    const K = 7, PULL = 0.35, cent = [[P[0], P[1], P[2]]];
+    while (cent.length < K) { // farthest-point initialisation (deterministic)
+      let bi = 0, bd = -1;
+      for (let a = 0; a < C; a++) { const dd = Math.min(...cent.map((q) => Math.hypot(P[a * 3] - q[0], P[a * 3 + 1] - q[1], P[a * 3 + 2] - q[2]))); if (dd > bd) { bd = dd; bi = a; } }
+      cent.push([P[bi * 3], P[bi * 3 + 1], P[bi * 3 + 2]]);
+    }
+    const lab = new Uint8Array(C);
+    for (let it = 0; it < 20; it++) {
+      for (let a = 0; a < C; a++) { let bk = 0, bd = Infinity; cent.forEach((q, k) => { const dd = Math.hypot(P[a * 3] - q[0], P[a * 3 + 1] - q[1], P[a * 3 + 2] - q[2]); if (dd < bd) { bd = dd; bk = k; } }); lab[a] = bk; }
+      cent.forEach((q, k) => { let sx = 0, sy = 0, sz = 0, m = 0; for (let a = 0; a < C; a++) if (lab[a] === k) { sx += P[a * 3]; sy += P[a * 3 + 1]; sz += P[a * 3 + 2]; m++; } if (m) { q[0] = sx / m; q[1] = sy / m; q[2] = sz / m; } });
+    }
+    const shift = new Float32Array(C * 3);
+    for (let a = 0; a < C; a++) for (let k = 0; k < 3; k++) shift[a * 3 + k] = (cent[lab[a]][k] - P[a * 3 + k]) * PULL;
+    for (let i = 0; i < n; i++) { const h = i % C; for (let k = 0; k < 3; k++) P[i * 3 + k] += shift[h * 3 + k]; }
+    const d = (a, b) => Math.hypot(P[a * 3] - P[b * 3], P[a * 3 + 1] - P[b * 3 + 1], P[a * 3 + 2] - P[b * 3 + 2]);
+    const seen = new Set(), links = [], adj = Array.from({ length: C }, () => []);
+    const add = (a, b) => { const k = a < b ? a * C + b : b * C + a; if (a !== b && !seen.has(k)) { seen.add(k); links.push([a, b]); adj[a].push(b); adj[b].push(a); } };
+    // minimum spanning tree (Prim) keeps the graph in one piece
+    const inT = new Uint8Array(C), best = new Float32Array(C).fill(Infinity), from = new Int16Array(C).fill(-1);
+    best[0] = 0;
+    for (let it = 0; it < C; it++) {
+      let u = -1; for (let v = 0; v < C; v++) if (!inT[v] && (u < 0 || best[v] < best[u])) u = v;
+      inT[u] = 1; if (from[u] >= 0) add(u, from[u]);
+      for (let v = 0; v < C; v++) if (!inT[v]) { const dv = d(u, v); if (dv < best[v]) { best[v] = dv; from[v] = u; } }
+    }
+    for (let a = 0; a < C; a++) {
+      const near = []; for (let b = 0; b < C; b++) if (b !== a) near.push([b, d(a, b)]);
+      near.sort((x, y) => x[1] - y[1]).slice(0, 2).forEach(([b]) => add(a, b));
+    }
+    // links appear in waves, spreading out from the hub nearest the centre
+    let root = 0; for (let a = 1; a < C; a++) if (Math.hypot(P[a * 3], P[a * 3 + 1]) < Math.hypot(P[root * 3], P[root * 3 + 1])) root = a;
+    const depth = new Int16Array(C).fill(-1), q = [root]; depth[root] = 0;
+    while (q.length) { const u = q.shift(); adj[u].forEach((v) => { if (depth[v] < 0) { depth[v] = depth[u] + 1; q.push(v); } }); }
+    const maxD = Math.max(...depth), waves = [];
+    links.forEach(([a, b]) => { const w = Math.min(depth[a], depth[b]); (waves[w] = waves[w] || []).push(a, b); });
+    S.waves = waves.filter(Boolean).map((E, k, all) => ({ t: 0.15 + (1.5 * k) / Math.max(1, all.length - 1), E }));
+    S.family = 'scatter';
+    return S;
+  }
+
   function buildShape(key, n) {
     const seed = 1000 + Object.keys(MODELS).indexOf(key) * 7919;
     const spec = MODELS[key][0];
-    if (spec === 'scatter') return scatter(n, seed);
+    if (spec === 'scatter') { const S = scatter(n, seed); S.family = 'scatter'; return S; }
+    if (spec === 'linked') return linked(n, 1000 + Object.keys(MODELS).indexOf('scatter') * 7919);
     if (spec === 'ecg') return ecg(n);
     const m = window.NodusModels.list.find((x) => x.group === spec[0] && x.name === spec[1]);
     return shuffleInto(window.NodusModels.build(m, n, seed), n, seed);
@@ -185,7 +233,9 @@
       const cY = Math.cos(ay), sY = Math.sin(ay), cX = Math.cos(ax), sX = Math.sin(ax);
       const cx = this.w * v.x, cy = this.h * v.y, sc = this.h * v.s, f = 3.2;
       const unit = this.w / 1600; // keep point and line weight proportional to the stage
-      const burstK = this.firstMorph ? 0.3 : 1;
+      // same nodes, different links (scatter ⇄ linked): nodes stay put, only the links change
+      const calm = !!(this.prevS && S.family && this.prevS.family === S.family);
+      const burstK = calm ? 0 : this.firstMorph ? 0.3 : 1;
       const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
       // ECG sweep: a bright head runs left→right, the trace behind it fades out
       const sweepK = S.sweep ? smooth(MORPH * 0.8, MORPH + 0.8, el) : 0, head = ((now / 2600) % 1) * 1.15;
@@ -225,8 +275,16 @@
         for (let q = 0; q < E.length; q += 2) { const a = E[q], c = E[q + 1]; ctx.moveTo(this.sx[a], this.sy[a]); ctx.lineTo(this.sx[c], this.sy[c]); }
         ctx.stroke();
       };
-      if (this.prevS) drawEdges(this.prevS.edges, 1 - smooth(0, 0.3, el));
-      if (S.sweep && sweepK > 0) { // the monitor trace: each segment lit by the sweep
+      const drawWaves = (Sh, fn) => Sh.waves && Sh.waves.forEach((w) => drawEdges(w.E, 1.4 * fn(w)));
+      if (calm) {
+        drawEdges(S.edges, 1);
+        drawWaves(S, (w) => smooth(w.t, w.t + 0.35, el));                               // links grow outwards
+        if (this.prevS.waves) drawWaves(this.prevS, (w) => 1 - smooth(1.6 - w.t, 1.95 - w.t, el)); // …or retract
+      } else {
+        if (this.prevS) { drawEdges(this.prevS.edges, 1 - smooth(0, 0.3, el)); drawWaves(this.prevS, () => 1 - smooth(0, 0.3, el)); }
+        drawWaves(S, () => smooth(MORPH * 0.95, MORPH + 0.6, el));
+      }
+      if (calm) { /* edges drawn above */ } else if (S.sweep && sweepK > 0) { // the monitor trace: each segment lit by the sweep
         ctx.lineWidth = 2.4 * unit; ctx.lineCap = 'round';
         const E = S.edges, c = pal[2];
         for (let q = 0; q < E.length; q += 2) {
