@@ -21,6 +21,7 @@
     lungs:   [['Lungs', 'Lungs with airways'], 'Pulmonology'],
     neuron:  [['Cell', 'Neuron'], 'Neuroscience'],
     patient: [['Graph', 'Patient-centred graph'], 'Patient-centred data'],
+    hub:     [['Graph', 'Patient at the centre'], 'Patient at the centre'],
     stetho:  [['Stethoscope', 'Stethoscope'], 'Primary care'],
     kidney:  [['Kidney', 'Kidney'], 'Nephrology'],
     ribs:    [['Skeleton', 'Rib cage'], 'Radiology'],
@@ -333,7 +334,6 @@
   const steps = slides.map((s) => [...s.querySelectorAll('.step')]);
   let idx = -1, step = 0;
   const counter = document.getElementById('counter'), bar = document.getElementById('bar');
-  const pad = (x) => String(x).padStart(2, '0');
 
   function stateFor(i, st) {
     const sl = slides[i], d = sl.dataset;
@@ -367,7 +367,7 @@
     stage.dataset.theme = theme; document.body.dataset.theme = theme;
     stage.classList.toggle('on-title', i === 0);
     if (field) field.set(stateFor(i, st));
-    counter.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
+    counter.textContent = `${i + 1} / ${slides.length}`;
     bar.style.width = ((i + 1) / slides.length) * 100 + '%';
     if (changed) history.replaceState(null, '', '#' + (i + 1));
   }

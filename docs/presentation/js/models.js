@@ -542,6 +542,21 @@
     return P;
   }, { k: 2, edge: 2.3 });
 
+  // "Connect the data around the patient": a patient in the middle, a tilted orbit around them and
+  // six data sources (clusters) sitting on the orbit, each linked to the patient by a spoke.
+  def('Graph', 'Patient at the centre', () => {
+    const P = bust([0, 0.1, 0], 1, 1, 0);
+    const orbit = (a) => [Math.cos(a) * 1.12, -0.42 + Math.sin(a) * 0.2, Math.sin(a) * 0.85];
+    P.push(part(S.curve((t) => orbit(t * TAU), 0, 240), 0.55, 3, { size: 0.8 }));
+    const cols = [2, 1, 2, 1, 2, 1], chest = [0, -0.35, 0];
+    for (let k = 0; k < 6; k++) {
+      const c = orbit((k / 6) * TAU + 0.5);
+      P.push(part(() => add(c, [gauss() * 0.055, gauss() * 0.055, gauss() * 0.055]), 0.14, cols[k], { dens: 1.8, size: 1.2 }));
+      P.push(part(S.line(add(c, mul(norm(sub(chest, c)), 0.1)), add(chest, mul(norm(sub(c, chest)), 0.62))), 0.05, 3, { size: 0.8 }));
+    }
+    return P;
+  }, { k: 3, edge: 2.2 });
+
   /* ------------------------------------------------------------ build */
   function build(model, n, seed = 1) {
     R = rng(seed);
