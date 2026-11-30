@@ -145,9 +145,9 @@ ol { padding: 0; list-style: none; }
 .pillar h3 { font-size: 46px; letter-spacing: -0.04em; line-height: 1; margin-top: 20px; }
 .pillar p { font-size: 26px; opacity: .8; }
 
-/* ---------- Chips (tackles / gains) ---------- */
-.tackles, .gains { display: flex; align-items: center; flex-wrap: nowrap; gap: 12px; }
-.tackles > .mono, .gains > .mono { color: var(--fg-muted); font-size: 16px; margin-right: 10px; }
+/* ---------- Chips (tackles) ---------- */
+.tackles { display: flex; align-items: center; flex-wrap: nowrap; gap: 12px; }
+.tackles > .mono { color: var(--fg-muted); font-size: 16px; margin-right: 10px; }
 .chip { display: inline-flex; align-items: center; gap: 14px; padding: 8px 22px 8px 8px; border-radius: 99px; background: var(--bg-tint); font-size: 23px; white-space: nowrap; font-weight: 600; letter-spacing: -0.015em; }
 .chip svg { width: 46px; height: 46px; padding: 10px; border-radius: 50%; background: var(--accent); color: #fff; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .chip:nth-child(3) svg { background: var(--coral); color: var(--ink); }
