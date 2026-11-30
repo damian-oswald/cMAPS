@@ -26,7 +26,6 @@
     ribs:    [['Skeleton', 'Rib cage'], 'Radiology'],
     syringe: [['Medication', 'Syringe'], 'Medication'],
     globe:   [['Graph', 'Globe network'], 'Population health'],
-    hospital:[['Care', 'Hospital'], 'Hospital'],
     brain:   [['Brain', 'Neural network brain'], 'Knowledge'],
     scatter: ['scatter', 'Scattered data'],
     ecg:     ['ecg', 'Heartbeat'],

@@ -117,7 +117,6 @@ ol { padding: 0; list-style: none; }
 .stage[data-theme="accent"] .statement em { color: var(--coral); }
 .statement { font-size: 100px; font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
 .statement--xl { font-size: 120px; line-height: .98; }
-.statement--wide { font-size: 96px; }
 .statement--vp { font-size: 84px; max-width: 1200px; }
 .slide--vp .col { gap: 30px; }
 .slide--vp .lead { font-size: 28px; }
@@ -128,7 +127,6 @@ ol { padding: 0; list-style: none; }
 .kicker span { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 15px; }
 .stage[data-theme="dark"] .kicker { color: var(--on-dark-muted); }
 .tag { font-family: var(--mono); font-size: 18px; text-transform: uppercase; letter-spacing: .06em; color: var(--coral); }
-.hl { background: linear-gradient(transparent 60%, rgba(255, 92, 57, .45) 60%); font-weight: 600; color: #fff; }
 
 /* ---------- 1 · Title ---------- */
 .slide--title .col { gap: 48px; }
@@ -136,15 +134,7 @@ ol { padding: 0; list-style: none; }
 .title-logo__mark { width: 76px; height: 76px; display: block; }
 .title-logo__word { font-weight: 700; font-size: 58px; letter-spacing: -0.05em; }
 
-/* ---------- 3 · Problem ---------- */
-.stat { display: flex; align-items: center; gap: 36px; }
-.stat__num { font-size: 160px; font-weight: 700; letter-spacing: -0.07em; line-height: .8; color: var(--accent); }
-.stat p { font-size: 30px; line-height: 1.35; color: var(--fg-2); max-width: 19em; letter-spacing: -0.01em; }
-.stat b { color: var(--fg); }
-.card-dark { background: var(--ink); color: var(--on-dark); border-radius: var(--radius); padding: 40px 48px; display: grid; gap: 14px; }
-.card-dark p { font-size: 32px; line-height: 1.35; letter-spacing: -0.015em; color: #d6d7dc; }
-
-/* ---------- 4 · Facts ---------- */
+/* ---------- 3 · Problem (facts) ---------- */
 .facts { display: grid; gap: 0; margin-top: 8px; }
 .facts li { display: grid; grid-template-columns: 80px 1fr; align-items: baseline; padding: 26px 0; border-top: 1.5px solid var(--line); }
 .facts li .mono { color: var(--accent); font-size: 18px; }
@@ -152,22 +142,7 @@ ol { padding: 0; list-style: none; }
 .facts b { color: var(--fg); }
 .facts__last p b { background: linear-gradient(transparent 60%, rgba(255, 92, 57, .35) 60%); }
 
-/* ---------- 5 · Two ways ---------- */
-.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 12px; }
-.path { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 48px 52px; display: flex; flex-direction: column; gap: 20px; min-height: 380px; }
-.path--b { background: var(--accent); border-color: var(--accent); color: #fff; }
-.path__tag { align-self: flex-start; font-family: var(--mono); font-size: 16px; text-transform: uppercase; letter-spacing: .06em; border: 1.5px solid currentColor; border-radius: 99px; padding: 8px 16px; opacity: .8; }
-.path h3 { font-size: 60px; letter-spacing: -0.045em; line-height: 1; margin-top: 8px; }
-.path p { font-size: 28px; line-height: 1.38; opacity: .82; }
-.verdict { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; background: var(--coral); color: var(--ink); font-weight: 600; font-size: 24px; padding: 12px 22px; border-radius: 99px; }
-.verdict__x { font-weight: 700; }
-.offering { display: flex; align-items: center; gap: 28px; background: var(--ink); color: var(--on-dark); border-radius: var(--radius); padding: 30px 44px; }
-.offering__label { color: var(--accent-2); font-size: 17px; white-space: nowrap; margin-right: 12px; }
-.offering__item { flex: 1; display: flex; align-items: center; gap: 18px; }
-.offering__item i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--coral); }
-.offering__item p { font-size: 28px; line-height: 1.3; letter-spacing: -0.015em; font-weight: 500; }
-
-/* ---------- 6 · Value proposition ---------- */
+/* ---------- 4 · Value proposition ---------- */
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 8px; }
 .pillar { border-radius: var(--radius); padding: 32px 40px; background: var(--bg-tint); display: flex; flex-direction: column; gap: 8px; min-height: 200px; }
 .pillar--accent { background: var(--accent); color: #fff; }
@@ -187,14 +162,14 @@ ol { padding: 0; list-style: none; }
 .chip:nth-child(4) svg { background: var(--ink); }
 .chip:nth-child(5) svg { background: var(--accent-2); }
 
-/* ---------- 7–9 · Points ---------- */
+/* ---------- 5–7 · Points ---------- */
 .moves { display: grid; gap: 0; }
 .moves li { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; padding: 24px 0; border-top: 1.5px solid var(--line); }
 .moves li > span { font-size: 40px; font-weight: 700; letter-spacing: -0.05em; color: var(--accent); }
 .moves p { font-size: 34px; line-height: 1.3; letter-spacing: -0.015em; color: var(--fg-2); }
 .moves b { color: var(--fg); }
 
-/* ---------- 10 · Conclusion ---------- */
+/* ---------- 8 · Conclusion ---------- */
 .slide--end .col { gap: 36px; }
 .reasons { display: grid; gap: 6px; }
 .reasons li { display: flex; align-items: center; gap: 26px; font-size: 64px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.05; }
@@ -203,7 +178,3 @@ ol { padding: 0; list-style: none; }
 .callback .mono { color: rgba(255,255,255,.7); font-size: 17px; }
 .cta { display: inline-block; align-self: flex-start; background: var(--bg); color: var(--ink); font-size: 44px; font-weight: 700; letter-spacing: -0.035em; padding: 24px 40px; border-radius: 999px; }
 
-.slide--problem .col { gap: 34px; }
-.slide--problem .big-p { font-size: 28px; }
-.slide--problem .card-dark { padding: 32px 44px; }
-.slide--problem .card-dark p { font-size: 29px; }
