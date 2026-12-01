@@ -8,6 +8,8 @@
   const stage = document.getElementById('stage');
   const slides = [...document.querySelectorAll('.slide')];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ?print: static rendering for the PDF export (no title cycle, full heartbeat trace)
+  const PRINT = /[?&]print\b/.test(location.search);
 
   /* ------------------------------------------------------------ models */
   const MODELS = {
@@ -261,7 +263,7 @@
         const persp = f / (f + Z);
         const px = cx + X * sc * persp, py = cy - Y * sc * persp;
         this.sx[i] = px; this.sy[i] = py; this.depth[i] = persp; this.zz[i] = Z;
-        if (sweepK > 0 && S.sweep[i] >= 0) {
+        if (sweepK > 0 && S.sweep[i] >= 0 && !PRINT) {
           let age = head - S.sweep[i]; if (age < 0) age += 1.15;
           this.glow[i] = 1 - sweepK * (1 - (0.15 + 0.85 * Math.exp(-age * 1.4)));
           this.glow[i] += sweepK * 2.2 * Math.exp(-age * 60); // hot spot at the head
@@ -337,7 +339,7 @@
 
   function stateFor(i, st) {
     const sl = slides[i], d = sl.dataset;
-    let shape = d.shape || null, x = d.x, y = d.y, s = d.s;
+    let shape = d.shape || (PRINT && d.cycle != null ? TITLE_CYCLE[0] : null), x = d.x, y = d.y, s = d.s;
     steps[i].slice(0, st).forEach((el) => {
       if (el.dataset.shape) shape = el.dataset.shape;
       if (el.dataset.x) x = el.dataset.x; if (el.dataset.y) y = el.dataset.y; if (el.dataset.s) s = el.dataset.s;
@@ -345,7 +347,7 @@
     const visible = !!shape || d.cycle != null;
     return {
       theme: d.theme || 'light', shape,
-      cycle: d.cycle != null ? { keys: TITLE_CYCLE, hold: reduced ? 9000 : 3800, onShape } : null,
+      cycle: d.cycle != null && !PRINT ? { keys: TITLE_CYCLE, hold: reduced ? 9000 : 3800, onShape } : null,
       view: Object.assign({ a: visible ? 1 : 0 }, x && { x: +x }, y && { y: +y }, s && { s: +s }),
     };
   }
