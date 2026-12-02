@@ -156,9 +156,9 @@ ol { padding: 0; list-style: none; }
 
 /* ---------- 8 · Conclusion ---------- */
 .slide--end .col { gap: 36px; }
-.reasons { display: grid; gap: 22px; margin: 8px 0; }
+.reasons { display: grid; gap: 40px; margin: 12px 0 20px; }
 .reasons li { display: flex; align-items: center; gap: 26px; font-size: 64px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.05; }
-.reasons li span { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--accent); font-size: 32px; letter-spacing: -0.03em; flex: none; }
+.reasons li span { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--accent); font-size: 32px; font-weight: 700; letter-spacing: -0.03em; flex: none; }
 .cta { display: inline-block; align-self: flex-start; background: var(--bg); color: var(--ink); font-size: 44px; font-weight: 700; letter-spacing: -0.035em; padding: 24px 40px; border-radius: 999px; }
 
 .slide--vp .pillars { width: 960px; gap: 16px; }
